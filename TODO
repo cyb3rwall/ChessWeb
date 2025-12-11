@@ -1,0 +1,4 @@
+-Fix pipeline code issues
+-Verify pipeline quality
+-Set things to use https://github.com/cyb3rwall/ChessWeb/security
+-Self analyze the auth & storage security in server.js
