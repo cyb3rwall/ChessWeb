@@ -1,0 +1,29 @@
+/* Télécharge et rend disponible la police de caractères "Poppins" */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: seagreen;
+}
+
+.wrapper {
+    width: 420px;
+    background: purple;
+    color:antiquewhite
+}
+
+.wrapper h1 {
+    font-size: 36px;
+    text-align: center;
+    
+}
