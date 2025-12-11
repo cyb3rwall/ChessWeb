@@ -1,38 +1,85 @@
 <!DOCTYPE html>
-<html lang="eng">
+<html lang="fr">
 
 <head>
-    <meta charsert="UTF-8">
+    <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width" , initial-sacre="1.0">
-    <title>Login Form in HTML and CSS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChessWeb - Login</title>
     <link rel="stylesheet" href="css/style.css">
-    <link href='https://cdn.boxicons.com/3.0.6/fonts/basic/boxicons.min.css' rel='stylesheet'>
-
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 </head>
-<div class="wrapper">
-    <from action="">
-        <h1>ChessWeb</h1>
-        <div class="input-box">
-            <input type="text" placeholder="Username" required>
-            <i class='bx  bx-chess-pawn'></i>
-        </div>
-        <div class="input-box">
-            <input type="password" placeholder="Password" required>
-            <i class='bx  bx-lock'></i>
-        </div>
 
-        <div class="remember-forgot">
-            <label><input type="checkbox"> Remember me</label>
-            <a href="#">Forgot password ?</a>
-        </div>
+<body>
+    <div class="wrapper">
+        <form id="loginForm">
+            <h1>ChessWeb</h1>
 
-        <button type="submit" class="btn">Login</button>
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
 
-    </from>
-</div>
+            <div class="input-box">
+                <input type="text" id="username" placeholder="Username" required>
+                <i class='bx bx-user'></i>
+            </div>
 
+            <div class="input-box">
+                <input type="password" id="password" placeholder="Password" required>
+                <i class='bx bx-lock'></i>
+            </div>
+
+            <div class="remember-forgot">
+                <label><input type="checkbox" id="rememberMe"> Remember me</label>
+                <a href="#">Forgot password ?</a>
+            </div>
+
+            <button type="submit" class="btn">Login</button>
+        </form>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const errorMessage = document.getElementById('errorMessage');
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // Connexion réussie, redirection vers home
+                    window.location.href = '/home';
+                } else {
+                    // Afficher l'erreur
+                    errorMessage.textContent = data.error || 'Erreur de connexion';
+                    errorMessage.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+                errorMessage.textContent = 'Erreur de connexion au serveur';
+                errorMessage.style.display = 'block';
+            }
+        });
+
+        // Cacher le message d'erreur quand l'utilisateur tape
+        document.getElementById('username').addEventListener('input', () => {
+            errorMessage.style.display = 'none';
+        });
+        document.getElementById('password').addEventListener('input', () => {
+            errorMessage.style.display = 'none';
+        });
+    </script>
 </body>
-
 
 </html>

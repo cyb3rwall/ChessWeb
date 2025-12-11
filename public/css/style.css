@@ -106,3 +106,30 @@ body {
     cursor: pointer;
     transition: all 0.3s ease;
 }
+
+
+.error-message {
+    background: rgba(244, 67, 54, 0.9);
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-10px);
+    }
+
+    75% {
+        transform: translateX(10px);
+    }
+}
